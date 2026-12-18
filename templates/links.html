@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script src="{{ url_for('static', filename='scripts/darkModeToggle.js') }}" defer></script>
-<link rel="canonical" href="https://fabianbutchart.com" />
+<link rel="canonical" href="https://fabianbutchart.com{{ url_for(request.endpoint) }}">
 <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">

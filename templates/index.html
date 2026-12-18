@@ -2,9 +2,8 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <title>Fabian Butchart Portfolio - Home</title>
-        <meta name="description" content="Software Developer Portfolio of Fabian Butchart, a Computer Science student at the University of St Andrews.">
-        <link rel="canonical" href="https://fabianbutchart.com/">
+        <title>Fabian Butchart | Computer Science at St Andrews</title>
+        <meta name="description" content="Portfolio of Fabian Butchart, a Computer Science student at the University of St Andrews. Explore projects in robotics, autonomous driving and software development.">
 
         <script type="application/ld+json">
         {
@@ -78,7 +77,7 @@
                                 <span class="tech-pill mini">Git</span>
                             </div>
                         </div>
-                        <a href="/projects" class="card-link">View Details &rarr;</a>
+                        <a href="{{ url_for('projects', _anchor='first-tech-challenge') }}" class="card-link">First Tech Challenge robotics &rarr;</a>
                     </div>
 
                     <div class="project-card">
@@ -94,7 +93,7 @@
                                 <span class="tech-pill mini">Flask</span>
                             </div>
                         </div>
-                        <a href="/projects" class="card-link">View Details &rarr;</a>
+                        <a href="{{ url_for('projects', _anchor='turing-machine-simulator') }}" class="card-link">Turing Machine Simulator &rarr;</a>
                     </div>
 
                     <div class="project-card">
@@ -111,7 +110,7 @@
                                 <span class="tech-pill mini">Git</span>
                             </div>
                         </div>
-                        <a href="/projects" class="card-link">View Details &rarr;</a>
+                        <a href="{{ url_for('projects', _anchor='formula-student-ai') }}" class="card-link">Formula Student AI path planning &rarr;</a>
                     </div>
                 </div>
             </section>
