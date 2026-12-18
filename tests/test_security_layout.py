@@ -29,6 +29,21 @@ class SecurityLayout(unittest.TestCase):
         )
         self.assertEqual(csp['script-src'], ["'self'"])
 
+    def test_talisman_issues_script_nonce_for_cloudflare(self):
+        tree = ast.parse((ROOT / 'app.py').read_text())
+        config = next(
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id == 'Talisman'
+        )
+        nonce_directives = next(
+            (ast.literal_eval(kw.value) for kw in config.keywords
+             if kw.arg == 'content_security_policy_nonce_in'),
+            []
+        )
+        self.assertEqual(nonce_directives, ['script-src'])
+
     def test_templates_contain_no_inline_executable_javascript(self):
         for template in (ROOT / 'templates').glob('*.html'):
             with self.subTest(template=template.name):

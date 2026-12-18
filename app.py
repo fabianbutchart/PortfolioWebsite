@@ -28,7 +28,13 @@ csp = {
     ]
 }
 
-Talisman(app, force_https=False, content_security_policy=csp)
+# Cloudflare uses the response nonce for its injected bot-detection script.
+Talisman(
+    app,
+    force_https=False,
+    content_security_policy=csp,
+    content_security_policy_nonce_in=['script-src'],
+)
 
 @app.route('/')
 def home():
