@@ -11,6 +11,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy the rest of your application code
 COPY . .
 
+RUN groupadd --system app && useradd --system --gid app --no-create-home app && chmod -R a=rX /app
+USER app:app
+
 # Expose the Flask port
 EXPOSE 5000
 

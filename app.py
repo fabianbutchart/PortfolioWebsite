@@ -21,10 +21,7 @@ csp = {
         'fonts.gstatic.com',
         'cdnjs.cloudflare.com'
     ],
-    'script-src': [
-        '\'self\'',
-        '\'unsafe-inline\''
-    ],
+    'script-src': ["'self'"],
     'img-src': [
         '\'self\'',
         'data:'
